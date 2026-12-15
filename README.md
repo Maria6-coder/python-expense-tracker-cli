@@ -1,11 +1,27 @@
 # Python CLI Task Manager
+<div align="center">
 
+<img src="assets/task-manager-banner.svg" width="100%" alt="CLI Task Manager Banner">
+
+# Python CLI Task Manager
+
+A simple command-line task management and analysis project built with Python.
+
+</div>
+
+# Python CLI Task Manager
+
+A simple command-line task management and analysis project built with Python.
+
+</div>
 A beginner-friendly Python command-line project for creating, organizing, searching, updating, and tracking daily tasks. The repository contains two independent programs and SVG documentation graphics.
 
 ## Project Overview
 
 This project demonstrates how Python fundamentals can solve a practical organization problem. Tasks are stored in memory while `task_manager.py` is running; data is not saved to a file or database, so tasks reset when the program closes.
+## Project Workflow
 
+![Task Manager Workflow](assets/task-manager-workflow.svg)
 ## Repository Structure
 
 ```text
