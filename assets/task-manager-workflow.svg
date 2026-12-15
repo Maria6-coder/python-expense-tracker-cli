@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
+  <title id="title">CLI Task Manager workflow</title>
+  <desc id="desc">A flow diagram showing the menu, task actions, and report workflow.</desc>
+  <rect width="1200" height="440" rx="24" fill="#f4f7fc"/>
+  <text x="600" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#17294b">CLI Task Manager Workflow</text>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="430" y="90" width="340" height="64" rx="14" fill="#1e3768"/>
+    <text x="600" y="130" font-size="22" font-weight="700" fill="#ffffff">Main Menu</text>
+    <path d="M600 154v34M150 188h900M150 188v35M450 188v35M750 188v35M1050 188v35" fill="none" stroke="#7184a8" stroke-width="3"/>
+    <g>
+      <rect x="55" y="223" width="190" height="92" rx="13" fill="#d9f4ef" stroke="#32a994" stroke-width="2"/>
+      <text x="150" y="260" font-size="19" font-weight="700" fill="#155b55">Add Task</text>
+      <text x="150" y="286" font-size="14" fill="#315f5a">Title, details, category</text>
+    </g>
+    <g>
+      <rect x="355" y="223" width="190" height="92" rx="13" fill="#e1eaff" stroke="#6b91dc" stroke-width="2"/>
+      <text x="450" y="260" font-size="19" font-weight="700" fill="#244b91">View / Search</text>
+      <text x="450" y="286" font-size="14" fill="#405b88">Find task information</text>
+    </g>
+    <g>
+      <rect x="655" y="223" width="190" height="92" rx="13" fill="#fff0d9" stroke="#e2a84e" stroke-width="2"/>
+      <text x="750" y="260" font-size="19" font-weight="700" fill="#805514">Update / Delete</text>
+      <text x="750" y="286" font-size="14" fill="#80643b">Manage task status</text>
+    </g>
+    <g>
+      <rect x="955" y="223" width="190" height="92" rx="13" fill="#f0e5ff" stroke="#a17bd4" stroke-width="2"/>
+      <text x="1050" y="260" font-size="19" font-weight="700" fill="#60408f">Category / Counts</text>
+      <text x="1050" y="286" font-size="14" fill="#6b5689">Filter and summarize</text>
+    </g>
+    <path d="M600 315v45" stroke="#7184a8" stroke-width="3"/>
+    <path d="M590 350l10 12 10-12" fill="none" stroke="#7184a8" stroke-width="3"/>
+    <rect x="390" y="365" width="420" height="52" rx="13" fill="#1e3768"/>
+    <text x="600" y="398" font-size="19" font-weight="700" fill="#ffffff">Continue menu loop or Exit</text>
+  </g>
+</svg>
