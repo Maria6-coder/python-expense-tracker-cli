@@ -1,119 +1,108 @@
-"""
-Task Summary and Progress Analyzer
-Collect task information independently and generate a progress report.
-"""
+# Task Summary and Progress Analyzer
+# This program collects its own task data and works independently.
 
 CATEGORIES = ("Study", "Work", "Personal", "Health")
 STATUSES = ("Pending", "Completed")
 
 
-def get_positive_or_zero_count():
-    """Read a valid non-negative whole number."""
+def get_task_count():
+    """Ask for a non-negative whole number of tasks."""
     while True:
-        raw_value = input("How many tasks do you want to analyze? ").strip()
+        raw_count = input("How many tasks do you want to analyze? ").strip()
         try:
-            count = int(raw_value)
-            if count >= 0:
+            count = int(raw_count)
+            if count < 0:
+                print("Task count cannot be negative. Enter zero or a positive number.")
+            else:
                 return count
-            print("Please enter zero or a positive whole number.")
         except ValueError:
-            print("Invalid input. Please enter a whole number.")
+            print("Invalid number. Please enter a whole number.")
 
 
 def get_non_empty_title():
-    """Read a task title and reject blank input."""
+    """Ask until a non-empty task title is supplied."""
     while True:
-        title = input("Task title: ").strip()
+        title = input("Enter task title: ").strip()
         if title:
             return title
         print("Task title cannot be empty. Please try again.")
 
 
-def get_choice_from_options(prompt, options):
-    """Display numbered options and return the selected option."""
-    print(prompt)
-    for number, option in enumerate(options, start=1):
-        print(f"{number}. {option}")
-
+def get_valid_choice(prompt, allowed_values, choice_name):
+    """Return a normalized choice that belongs to the supplied tuple."""
     while True:
-        choice = input(f"Choose a number (1-{len(options)}): ").strip()
-        if choice.isdigit() and 1 <= int(choice) <= len(options):
-            return options[int(choice) - 1]
-        print(f"Invalid choice. Enter a number from 1 to {len(options)}.")
+        print(f"Available {choice_name.lower()} options:", ", ".join(allowed_values))
+        value = input(prompt).strip().title()
+        if value in allowed_values:
+            return value
+        print(f"Invalid {choice_name.lower()}. Please choose one of the listed options.")
 
 
 def collect_tasks():
-    """Collect task title, category, and status for the requested number."""
-    task_count = get_positive_or_zero_count()
-    collected_tasks = []
+    """Collect task title, category, and status into a list of dictionaries."""
+    task_count = get_task_count()
+    tasks = []
 
     for task_number in range(1, task_count + 1):
         print(f"\n--- Enter Task {task_number} ---")
         title = get_non_empty_title()
-        category = get_choice_from_options(
-            "Select task category:", CATEGORIES
-        )
-        status = get_choice_from_options(
-            "Select task status:", STATUSES
-        )
-        collected_tasks.append({
+        category = get_valid_choice("Enter task category: ", CATEGORIES, "Category")
+        status = get_valid_choice("Enter task status: ", STATUSES, "Status")
+
+        task = {
             "title": title,
             "category": category,
-            "status": status
-        })
+            "status": status,
+        }
+        tasks.append(task)
 
-    return collected_tasks
+    return tasks
 
 
-def generate_report(collected_tasks):
-    """Calculate and print task totals, category counts, and task lists."""
-    total = len(collected_tasks)
-    completed_tasks = [
-        task for task in collected_tasks if task["status"] == "Completed"
-    ]
-    pending_tasks = [
-        task for task in collected_tasks if task["status"] == "Pending"
-    ]
+def generate_report(tasks):
+    """Calculate and print the task progress report."""
+    total = len(tasks)
+    completed_tasks = [task for task in tasks if task["status"] == "Completed"]
+    pending_tasks = [task for task in tasks if task["status"] == "Pending"]
+    completed_count = len(completed_tasks)
+    pending_count = len(pending_tasks)
 
-    print("\n" + "=" * 48)
-    print("           TASK PROGRESS REPORT")
-    print("=" * 48)
-    print(f"Total tasks          : {total}")
-    print(f"Completed tasks      : {len(completed_tasks)}")
-    print(f"Pending tasks        : {len(pending_tasks)}")
+    if total == 0:
+        completion_percentage = 0.0
+    else:
+        completion_percentage = (completed_count / total) * 100
 
-    completion_percentage = (len(completed_tasks) / total * 100) if total else 0
-    print(f"Completion percentage: {completion_percentage:.1f}%")
-
+    print("\n========== TASK PROGRESS REPORT ==========")
+    print(f"Total tasks              : {total}")
+    print(f"Completed tasks          : {completed_count}")
+    print(f"Pending tasks            : {pending_count}")
     print("\nTasks in each category:")
     for category in CATEGORIES:
-        category_count = sum(
-            1 for task in collected_tasks if task["category"] == category
-        )
-        print(f"- {category}: {category_count}")
+        category_count = sum(1 for task in tasks if task["category"] == category)
+        print(f"{category:<10}: {category_count}")
 
-    print("\nPending tasks:")
+    print(f"\nTask completion          : {completion_percentage:.2f}%")
+
+    print("\nPending Tasks:")
     if pending_tasks:
-        for task in pending_tasks:
-            print(f"- {task['title']} ({task['category']})")
+        for number, task in enumerate(pending_tasks, start=1):
+            print(f"{number}. {task['title']} ({task['category']})")
     else:
-        print("- None")
+        print("None")
 
-    print("\nCompleted tasks:")
+    print("\nCompleted Tasks:")
     if completed_tasks:
-        for task in completed_tasks:
-            print(f"- {task['title']} ({task['category']})")
+        for number, task in enumerate(completed_tasks, start=1):
+            print(f"{number}. {task['title']} ({task['category']})")
     else:
-        print("- None")
-
-    print("=" * 48)
+        print("None")
+    print("==========================================")
 
 
 def main():
-    """Run the analyzer as a standalone program."""
-    print("Welcome to the Task Summary and Progress Analyzer!")
-    tasks_to_analyze = collect_tasks()
-    generate_report(tasks_to_analyze)
+    """Collect independent task data and display its report."""
+    tasks = collect_tasks()
+    generate_report(tasks)
 
 
 if __name__ == "__main__":

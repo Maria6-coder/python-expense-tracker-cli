@@ -1,16 +1,12 @@
-"""
-CLI Task Manager
-Manage daily tasks using a menu-driven command-line interface.
-"""
+# CLI Task Manager
+# This program stores tasks in memory while the application is running.
 
 CATEGORIES = ("Study", "Work", "Personal", "Health")
 STATUSES = ("Pending", "Completed")
-tasks = []
-next_task_id = 1
 
 
 def get_non_empty_input(prompt):
-    """Ask until the user enters non-empty text."""
+    """Keep asking until the user enters non-empty text."""
     while True:
         value = input(prompt).strip()
         if value:
@@ -18,202 +14,196 @@ def get_non_empty_input(prompt):
         print("Input cannot be empty. Please try again.")
 
 
-def choose_category():
-    """Display category choices and return a valid category."""
-    print("\nChoose a category:")
-    for number, category in enumerate(CATEGORIES, start=1):
-        print(f"{number}. {category}")
-
+def get_category():
+    """Get a valid task category from the user."""
     while True:
-        choice = input("Enter category number (1-4): ").strip()
-        if choice in ("1", "2", "3", "4"):
-            return CATEGORIES[int(choice) - 1]
-        print("Invalid category. Please choose a number from 1 to 4.")
+        print("Categories:", ", ".join(CATEGORIES))
+        category = input("Select category: ").strip().title()
+        if category in CATEGORIES:
+            return category
+        print("Invalid category. Please select Study, Work, Personal, or Health.")
 
 
-def find_task_by_id(task_id):
-    """Return a task with the given ID, or None if it does not exist."""
-    for task in tasks:
+def find_task_by_id(task_list, task_id):
+    """Return a task matching the supplied ID, or None."""
+    for task in task_list:
         if task["id"] == task_id:
             return task
     return None
 
 
-def print_task(task):
-    """Print one task in a consistent format."""
-    print("-" * 48)
-    print(f"ID          : {task['id']}")
+def display_task(task):
+    """Display all required details for one task."""
+    print("-" * 45)
+    print(f"Task ID     : {task['id']}")
     print(f"Title       : {task['title']}")
     print(f"Description : {task['description']}")
     print(f"Category    : {task['category']}")
     print(f"Status      : {task['status']}")
-    print("-" * 48)
+    print("-" * 45)
 
 
-def add_task():
-    """Collect and save a new task."""
-    global next_task_id
-
-    print("\n--- Add a New Task ---")
-    title = get_non_empty_input("Task title: ")
-    description = get_non_empty_input("Task description: ")
-    category = choose_category()
+def add_task(task_list, next_task_id):
+    """Collect task details and add a new pending task."""
+    print("\n--- Add New Task ---")
+    title = get_non_empty_input("Enter task title: ")
+    description = get_non_empty_input("Enter task description: ")
+    category = get_category()
 
     task = {
         "id": next_task_id,
         "title": title,
         "description": description,
         "category": category,
-        "status": "Pending"
+        "status": "Pending",
     }
-    tasks.append(task)
+    task_list.append(task)
     print(f"Task added successfully. Your task ID is {next_task_id}.")
-    next_task_id += 1
+    return next_task_id + 1
 
 
-def display_all_tasks():
-    """Display every saved task."""
+def display_all_tasks(task_list):
+    """Display every task, or an empty-list message."""
     print("\n--- All Tasks ---")
-    if not tasks:
-        print("No tasks found. Add a task to get started.")
+    if not task_list:
+        print("No tasks available.")
         return
+    for task in task_list:
+        display_task(task)
 
-    for task in tasks:
-        print_task(task)
 
-
-def search_task():
-    """Search for a task by its ID or title."""
-    print("\n--- Search for a Task ---")
-    if not tasks:
-        print("There are no tasks to search.")
-        return
-
-    query = input("Enter task ID or title: ").strip()
-    if not query:
-        print("Search input cannot be empty.")
+def search_task(task_list):
+    """Search by numeric task ID or by title."""
+    print("\n--- Search Task ---")
+    search_value = input("Enter task ID or title: ").strip()
+    if not search_value:
+        print("Search value cannot be empty.")
         return
 
     matches = []
-    if query.isdigit():
-        task = find_task_by_id(int(query))
-        if task:
+    if search_value.isdigit():
+        task = find_task_by_id(task_list, int(search_value))
+        if task is not None:
             matches.append(task)
     else:
-        matches = [task for task in tasks if query.lower() in task["title"].lower()]
+        matches = [
+            task for task in task_list
+            if search_value.casefold() in task["title"].casefold()
+        ]
 
     if matches:
         for task in matches:
-            print_task(task)
+            display_task(task)
     else:
         print("Task not found.")
 
 
-def update_task_status():
-    """Change a task's status to Pending or Completed."""
+def update_task_status(task_list):
+    """Update a task's status after validating its ID and new status."""
     print("\n--- Update Task Status ---")
     raw_id = input("Enter task ID: ").strip()
     if not raw_id.isdigit():
-        print("Invalid task ID. Please enter a whole number.")
+        print("Invalid task ID. Please enter a numeric ID.")
         return
 
-    task = find_task_by_id(int(raw_id))
+    task = find_task_by_id(task_list, int(raw_id))
     if task is None:
         print("Task ID not found.")
         return
 
-    print("1. Pending")
-    print("2. Completed")
-    choice = input("Select new status (1-2): ").strip()
-    if choice not in ("1", "2"):
-        print("Invalid status selection. Status was not changed.")
-        return
+    while True:
+        print("Available statuses:", ", ".join(STATUSES))
+        status = input("Enter new status: ").strip().title()
+        if status in STATUSES:
+            task["status"] = status
+            print(f"Task {task['id']} status updated to {status}.")
+            return
+        print("Invalid status. Choose Pending or Completed.")
 
-    task["status"] = STATUSES[int(choice) - 1]
-    print(f"Task {task['id']} status updated to {task['status']}.")
 
-
-def delete_task():
-    """Delete a task by its unique ID."""
-    print("\n--- Delete a Task ---")
+def delete_task(task_list):
+    """Delete a task using its ID."""
+    print("\n--- Delete Task ---")
     raw_id = input("Enter task ID to delete: ").strip()
     if not raw_id.isdigit():
-        print("Invalid task ID. Please enter a whole number.")
+        print("Invalid task ID. Please enter a numeric ID.")
         return
 
-    task = find_task_by_id(int(raw_id))
+    task = find_task_by_id(task_list, int(raw_id))
     if task is None:
-        print("Task ID not found. Nothing was deleted.")
+        print("Task ID not found.")
         return
 
-    tasks.remove(task)
-    print(f"Task {task['id']} - '{task['title']}' deleted successfully.")
+    confirmation = input(f"Are you sure you want to delete '{task['title']}'? (yes/no): ").strip().casefold()
+    if confirmation in ("yes", "y"):
+        task_list.remove(task)
+        print(f"Task {raw_id} deleted successfully.")
+    else:
+        print("Task deletion cancelled.")
 
 
-def display_tasks_by_category():
-    """Display tasks belonging to a selected category."""
+def display_tasks_by_category(task_list):
+    """Filter and display tasks belonging to one category."""
     print("\n--- Tasks by Category ---")
-    category = choose_category()
-    matching_tasks = [task for task in tasks if task["category"] == category]
-
+    category = get_category()
+    matching_tasks = [task for task in task_list if task["category"] == category]
     if not matching_tasks:
         print(f"No tasks found in the {category} category.")
         return
-
     for task in matching_tasks:
-        print_task(task)
+        display_task(task)
 
 
-def count_tasks():
+def count_tasks(task_list):
     """Display total, pending, and completed task counts."""
-    total = len(tasks)
-    completed = sum(1 for task in tasks if task["status"] == "Completed")
-    pending = sum(1 for task in tasks if task["status"] == "Pending")
-
+    total = len(task_list)
+    pending = sum(1 for task in task_list if task["status"] == "Pending")
+    completed = sum(1 for task in task_list if task["status"] == "Completed")
     print("\n--- Task Counts ---")
     print(f"Total tasks     : {total}")
     print(f"Pending tasks   : {pending}")
     print(f"Completed tasks : {completed}")
 
 
-def show_menu():
-    """Print the main menu."""
+def display_menu():
+    """Print the application menu."""
     print("\n========== CLI TASK MANAGER ==========")
-    print("1. Add a new task")
-    print("2. Display all tasks")
-    print("3. Search for a task")
-    print("4. Update task status")
-    print("5. Delete a task")
-    print("6. Display tasks by category")
-    print("7. Count tasks")
+    print("1. Add a New Task")
+    print("2. Display All Tasks")
+    print("3. Search for a Task")
+    print("4. Update Task Status")
+    print("5. Delete a Task")
+    print("6. Display Tasks by Category")
+    print("7. Count Tasks")
     print("8. Exit")
     print("======================================")
 
 
 def main():
-    """Run the application until the user chooses Exit."""
-    print("Welcome to the CLI Task Manager!")
+    """Run the menu until the user chooses Exit."""
+    tasks = []
+    next_task_id = 1
+
     while True:
-        show_menu()
+        display_menu()
         choice = input("Enter your choice (1-8): ").strip()
 
         if choice == "1":
-            add_task()
+            next_task_id = add_task(tasks, next_task_id)
         elif choice == "2":
-            display_all_tasks()
+            display_all_tasks(tasks)
         elif choice == "3":
-            search_task()
+            search_task(tasks)
         elif choice == "4":
-            update_task_status()
+            update_task_status(tasks)
         elif choice == "5":
-            delete_task()
+            delete_task(tasks)
         elif choice == "6":
-            display_tasks_by_category()
+            display_tasks_by_category(tasks)
         elif choice == "7":
-            count_tasks()
+            count_tasks(tasks)
         elif choice == "8":
-            count_tasks()
-            print("Thank you for using the CLI Task Manager. Goodbye!")
+            print("Thank you for using CLI Task Manager. Goodbye!")
             break
         else:
             print("Invalid menu choice. Please enter a number from 1 to 8.")

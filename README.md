@@ -1,252 +1,235 @@
-# Python CLI Task Manager
-<div align="center">
+<p align="center">
+  <img src="assets/task-manager-banner.svg" alt="Python CLI Task Manager banner" width="100%">
+</p>
 
-<img src="assets/task-manager-banner.svg" width="100%" alt="CLI Task Manager Banner">
+<h1 align="center">Python CLI Task Manager</h1>
+<p align="center">A Python bootcamp project with an interactive browser showcase.</p>
 
-# Python CLI Task Manager
+<p align="center">
+  <a href="YOUR_GITHUB_PAGES_URL"><strong>🌐 Live Preview</strong></a> ·
+  <a href="https://github.com/Maria7-devloper/python-cli-task-manager"><strong>View Source Code</strong></a>
+</p>
 
-A simple command-line task management and analysis project built with Python.
+> **Live preview setup:** Replace `YOUR_GITHUB_PAGES_URL` above after publishing the repository with GitHub Pages. The website's browser demo is built in JavaScript; the original Python programs remain separate CLI applications.
 
-</div>
+## 1. Project Overview
 
-# Python CLI Task Manager
+**Python CLI Task Manager** is a command-line application designed to help users organize daily tasks. It supports adding, viewing, searching, updating, deleting, and filtering tasks. A separate analyzer collects task information independently and generates a progress report.
 
-A simple command-line task management and analysis project built with Python.
+The repository also includes a responsive website that presents the project and provides a JavaScript-based browser demonstration. The browser demo is not connected to or executing the Python CLI programs.
 
-</div>
-A beginner-friendly Python command-line project for creating, organizing, searching, updating, and tracking daily tasks. The repository contains two independent programs and SVG documentation graphics.
+## 2. Project Programs
 
-## Project Overview
+### Program 1: `task_manager.py`
 
-This project demonstrates how Python fundamentals can solve a practical organization problem. Tasks are stored in memory while `task_manager.py` is running; data is not saved to a file or database, so tasks reset when the program closes.
-## Project Workflow
+The interactive menu-based program allows users to:
 
-![Task Manager Workflow](assets/task-manager-workflow.svg)
-## Repository Structure
+- Add tasks with a non-empty title and description, category, unique ID, and initial `Pending` status.
+- Display all tasks with their complete details and handle an empty task list.
+- Search for a task by numeric ID or title.
+- Update a task status to `Pending` or `Completed`.
+- Delete a task by ID after confirmation.
+- Display tasks from a selected category.
+- Count total, pending, and completed tasks.
+- Continue using the menu until Exit is selected.
+
+Categories: `Study`, `Work`, `Personal`, and `Health`. Task data is held in memory and is cleared when the program exits.
+
+### Program 2: `task_summary_analyzer.py`
+
+This is a separate program and does not read data from Program 1. It asks how many tasks the user wants to analyze, then collects each task's title, category, and status. It reports:
+
+- Total, completed, and pending tasks.
+- Number of tasks in each category.
+- Completion percentage.
+- Lists of pending and completed tasks.
+
+Zero tasks are supported and produce a 0.00% completion rate.
+
+## 3. Website Features
+
+Open `index.html` in a browser to explore the project showcase. The interactive demo supports:
+
+- Add a task with title, description, and category.
+- View all tasks and filter by status or category.
+- Search by task ID or title.
+- Mark a task Pending or Completed.
+- Delete a task with confirmation.
+- View total, pending, completed, and completion percentage statistics.
+- Save browser demo data in `localStorage`.
+
+The website demo is a front-end simulation. It does not run Python in the browser and does not share data with the CLI programs.
+
+## 4. Python Concepts Used
+
+- **Variables and data types:** strings, integers, floats, lists, tuples, and dictionaries store program data.
+- **Input and output:** `input()` collects information and `print()` displays menus and reports.
+- **Conditional statements:** `if`, `elif`, and `else` control decisions and validation.
+- **Loops:** `while` repeats menus and validation; `for` processes tasks.
+- **Functions and parameters:** reusable functions divide the application into manageable parts.
+- **Return values:** helper functions return validated input and updated IDs.
+- **Scope:** task lists and counters are local to the relevant functions and main program.
+- **String methods:** `.strip()`, `.title()`, and `.casefold()` normalize and search text.
+- **Lists and dictionaries:** store and manage task records.
+- **Tuples:** fixed category and status choices are stored in tuples.
+- **Searching and filtering:** tasks are located by ID/title and filtered by category/status.
+- **Input validation and error handling:** invalid choices are rejected; `ValueError` is handled when converting task count.
+- **Formatted output:** f-strings display readable task details and reports.
+
+## 5. Project Structure
 
 ```text
 python-cli-task-manager/
+├── index.html
+├── style.css
+├── script.js
 ├── task_manager.py
 ├── task_summary_analyzer.py
 ├── README.md
 └── assets/
     ├── task-manager-banner.svg
-    └── task-manager-workflow.svg
+    ├── python-logo.svg
+    ├── add-task.svg
+    ├── search-task.svg
+    ├── update-status.svg
+    ├── delete-task.svg
+    └── progress-report.svg
 ```
 
-## Program 1: `task_manager.py`
+## 6. How to Run the Python Programs
 
-An interactive menu-based task manager.
+**Requirement:** Python 3 installed on your computer.
 
-### Features
+Open the project folder in VS Code or a terminal and run each program separately.
 
-1. Add a task with title, description, category, unique ID, and initial `Pending` status.
-2. Display all tasks with their complete details.
-3. Search by task ID or part of a task title.
-4. Update status to `Pending` or `Completed`.
-5. Delete a task by ID.
-6. Filter tasks by `Study`, `Work`, `Personal`, or `Health`.
-7. Count total, pending, and completed tasks.
-8. Keep showing the menu until Exit is selected.
-
-Empty titles and descriptions are rejected. Invalid menu choices, category choices, task IDs, and status selections are handled with clear messages.
-
-## Program 2: `task_summary_analyzer.py`
-
-A separate program that collects its own task information. It does not read data from Program 1.
-
-### Features
-
-- Ask how many tasks should be analyzed (zero is allowed).
-- Collect each task's title, category, and status.
-- Validate non-empty titles and allowed category/status choices.
-- Report total, completed, and pending task counts.
-- Count tasks in each category.
-- Calculate the completion percentage.
-- List pending and completed tasks separately.
-- Handle zero tasks without a division error.
-
-## Python Concepts Used
-
-- **Variables and data types:** strings, integers, lists, tuples, and dictionaries.
-- **Input/output:** `input()` and `print()` for user interaction.
-- **Conditions:** `if`, `elif`, and `else` for menu and validation logic.
-- **Loops:** `while` loops for menus and validation; `for` loops for task processing.
-- **Functions:** small reusable functions with parameters and return values.
-- **Scope:** local variables for most operations and a global task list / ID counter in Program 1.
-- **String methods:** `.strip()` and `.title()` concepts; `.strip()` is used to clean user input and `.lower()` supports case-insensitive title searching.
-- **Collections:** lists store tasks, dictionaries represent individual tasks, and tuples define fixed categories and statuses.
-- **List operations:** `.append()`, `.remove()`, and `len()`.
-- **Searching/filtering:** loops and list comprehensions find matching tasks.
-- **Error handling:** `try` / `except` protects the task-count conversion in Program 2.
-- **Formatted output:** f-strings make reports readable.
-
-## How to Run Both Programs
-
-Install Python 3.8 or newer. Open a terminal in the project folder.
-
-Run Program 1:
+Program 1:
 
 ```bash
 python task_manager.py
 ```
 
-Run Program 2 separately:
+Program 2:
 
 ```bash
 python task_summary_analyzer.py
 ```
 
-On some systems, use `python3` instead of `python`.
+On some Windows installations, use `py` instead of `python`:
 
-## Sample Input and Output
+```bash
+py task_manager.py
+py task_summary_analyzer.py
+```
 
-### Program 1: Task Manager
+## 7. How to Open the Website Locally
 
-Example interaction (shortened to show the main flow):
+1. Download or clone this repository.
+2. Open the project folder.
+3. Double-click `index.html`, or use the VS Code Live Server extension.
+4. Try adding, searching, filtering, completing, and deleting demo tasks.
+
+No backend or package installation is required for the website.
+
+## 8. Sample CLI Input and Output
+
+### Program 1: `task_manager.py`
+
+Example input sequence (menu choices and task details):
 
 ```text
-Welcome to the CLI Task Manager!
+1
+Prepare Python assignment
+Complete the CLI task manager project
+Study
+2
+7
+8
+```
 
-========== CLI TASK MANAGER ==========
-1. Add a new task
-2. Display all tasks
-3. Search for a task
-4. Update task status
-5. Delete a task
-6. Display tasks by category
-7. Count tasks
-8. Exit
-======================================
-Enter your choice (1-8): 1
+Illustrative output:
 
---- Add a New Task ---
-Task title: Complete Python assignment
-Task description: Finish the CLI task manager
-Choose a category:
-1. Study
-2. Work
-3. Personal
-4. Health
-Enter category number (1-4): 1
+```text
 Task added successfully. Your task ID is 1.
 
-Enter your choice (1-8): 7
+Task ID     : 1
+Title       : Prepare Python assignment
+Description : Complete the CLI task manager project
+Category    : Study
+Status      : Pending
 
---- Task Counts ---
 Total tasks     : 1
 Pending tasks   : 1
 Completed tasks : 0
 ```
 
-### Program 2: Progress Analyzer
+### Program 2: `task_summary_analyzer.py`
 
-Example interaction:
+Example input:
 
 ```text
-Welcome to the Task Summary and Progress Analyzer!
-How many tasks do you want to analyze? 2
-
---- Enter Task 1 ---
-Task title: Read Python chapter
-Select task category:
-1. Study
-2. Work
-3. Personal
-4. Health
-Choose a number (1-4): 1
-Select task status:
-1. Pending
-2. Completed
-Choose a number (1-2): 2
-
---- Enter Task 2 ---
-Task title: Go for a walk
-Select task category:
-1. Study
-2. Work
-3. Personal
-4. Health
-Choose a number (1-4): 4
-Select task status:
-1. Pending
-2. Completed
-Choose a number (1-2): 1
-
-================================================
-           TASK PROGRESS REPORT
-================================================
-Total tasks          : 2
-Completed tasks      : 1
-Pending tasks        : 1
-Completion percentage: 50.0%
-
-Tasks in each category:
-- Study: 1
-- Work: 0
-- Personal: 0
-- Health: 1
-
-Pending tasks:
-- Go for a walk (Health)
-
-Completed tasks:
-- Read Python chapter (Study)
-================================================
+2
+Prepare Python assignment
+Study
+Completed
+Complete project documentation
+Work
+Pending
 ```
 
-## Unit Cases & Test Cases with Test Results
+Illustrative output:
 
-The following checks were executed against the two programs using scripted terminal input. “Pass” means the observed output matched the expected behavior for that scenario. These are automated interaction checks, not a formal external testing framework.
+```text
+Total tasks              : 2
+Completed tasks          : 1
+Pending tasks            : 1
 
-### Program 1 test cases
+Tasks in each category:
+Study     : 1
+Work      : 1
+Personal  : 0
+Health    : 0
 
-| Test | Scenario / Input | Expected result | Actual result |
+Task completion          : 50.00%
+```
+
+## 9. Test Cases and Verification Status
+
+The following are the recommended test cases. **They are listed as not yet verified here; do not treat them as passed until you run the programs and record the observed output.**
+
+| Program | Test scenario | Expected result | Verification |
 |---|---|---|---|
-| P1-01 | Add a valid task | Task saved with ID 1 and Pending status | Pass |
-| P1-02 | Empty title, then valid title | Empty title rejected; prompt repeats | Pass |
-| P1-03 | Empty description, then valid description | Empty description rejected; prompt repeats | Pass |
-| P1-04 | Invalid category, then valid category | Invalid choice rejected; prompt repeats | Pass |
-| P1-05 | Display tasks before adding any | Friendly no-tasks message | Pass |
-| P1-06 | Search existing ID | Matching task details displayed | Pass |
-| P1-07 | Search missing ID | “Task not found” message | Pass |
-| P1-08 | Update task to Completed | Status changes to Completed | Pass |
-| P1-09 | Delete existing task | Confirmation displayed and task removed | Pass |
-| P1-10 | Invalid menu choice | Error message; menu continues | Pass |
-| P1-11 | Exit | Counts and goodbye message displayed | Pass |
+| Task Manager | Add a valid task | Unique ID and Pending status assigned | Not yet verified |
+| Task Manager | Empty title or description | Input rejected and requested again | Not yet verified |
+| Task Manager | Invalid category | Input rejected | Not yet verified |
+| Task Manager | Display an empty task list | No-tasks message shown | Not yet verified |
+| Task Manager | Search existing and missing ID/title | Matching task or not-found message | Not yet verified |
+| Task Manager | Update status with valid and invalid values | Only Pending or Completed accepted | Not yet verified |
+| Task Manager | Delete a task and cancel deletion | Confirmation requested; cancellation preserves task | Not yet verified |
+| Task Manager | Invalid menu choice | Error shown; program continues | Not yet verified |
+| Task Manager | Count tasks | Correct total, pending, completed counts | Not yet verified |
+| Analyzer | Valid mixed task data | Correct report and category totals | Not yet verified |
+| Analyzer | Zero tasks | Zero counts and 0.00% completion | Not yet verified |
+| Analyzer | Empty title / invalid category / invalid status | Invalid input rejected | Not yet verified |
+| Analyzer | Negative or non-numeric task count | Invalid count rejected | Not yet verified |
 
-### Program 2 test cases
+## 10. GitHub Pages Deployment
 
-| Test | Scenario / Input | Expected result | Actual result |
-|---|---|---|---|
-| P2-01 | Enter multiple valid tasks | All task details collected and summarized | Pass |
-| P2-02 | Enter zero tasks | Empty report; 0.0% completion; no crash | Pass |
-| P2-03 | Empty title, then valid title | Empty title rejected; prompt repeats | Pass |
-| P2-04 | Invalid category, then valid category | Invalid choice rejected; prompt repeats | Pass |
-| P2-05 | Invalid status, then valid status | Invalid choice rejected; prompt repeats | Pass |
-| P2-06 | All tasks Completed | Completion percentage is 100.0% | Pass |
-| P2-07 | All tasks Pending | Completion percentage is 0.0% | Pass |
-| P2-08 | Mix of Completed and Pending | Correct counts and percentage | Pass |
-| P2-09 | Multiple tasks in same category | Category count includes all matching tasks | Pass |
-| P2-10 | Non-numeric task count | Error message; asks again | Pass |
-| P2-11 | Negative task count | Rejected; asks again | Pass |
+1. Push all project files to the `main` branch of the public GitHub repository.
+2. Open the repository on GitHub and select **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
+4. Select branch **main** and folder **/(root)**, then save.
+5. Wait for GitHub Pages to publish the site. Copy the live URL shown in the Pages settings.
+6. Replace `YOUR_GITHUB_PAGES_URL` in this README's Live Preview link with the real URL and commit the change.
 
-## SVG Graphics
+Do not publish a placeholder as if it were a working live URL.
 
-- `assets/task-manager-banner.svg` — repository banner.
-- `assets/task-manager-workflow.svg` — overview of the task manager workflow.
+## 11. Author Details
 
-## Author Details
-
+- **Author Name:** Maria Shabbir
 - **GitHub Username:** [Maria7-devloper](https://github.com/Maria7-devloper)
-- **GitHub Repository:** [python-cli-task-manager](https://github.com/Maria7-devloper/python-cli-task-manager)
-- **Email:** mariashabbirdev@gmail.com
+- **GitHub Repository:** https://github.com/Maria7-devloper/python-cli-task-manager
+- **Email Address:** mariashabbirdev@gmail.com
 
 ---
 
-**Note:** This project keeps tasks in memory only. Closing Program 1 clears its task list. Program 2 always collects a fresh set of tasks independently.
-
-
-### Verification note
-
-The scenarios in the tables were exercised in this build session with scripted terminal input, including task creation, empty-field retries, invalid choices, ID/title search, status changes, deletion, empty-list behavior, zero-task reporting, 0% and 100% completion, and mixed-category reporting. Both Python files also passed `py_compile`. Run the programs yourself before final submission and capture your own terminal screenshots if your instructor requests them.
+**Assignment Python files:** `task_manager.py`, `task_summary_analyzer.py`.
